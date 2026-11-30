@@ -1,5 +1,10 @@
 void track_multiplicities() {
-	TH1I* hist = new TH1I("hist", "Track multiplicities;Track multiplicity;", 10, -0.5, 9.5);
+	TH1I* hist = new TH1I("hist", "Track multiplicities;Track multiplicity;Vertices", 18, 0.5, 18.5);
+	hist->GetXaxis()->CenterTitle(1);
+	hist->GetXaxis()->SetTitleOffset(1.2);
+	hist->GetXaxis()->SetNdivisions(18);
+	hist->GetYaxis()->CenterTitle(1);
+	hist->SetMarkerStyle(kFullCircle);
 	
 	TSystemDirectory dir("dir", "./data");
 	TList* files = dir.GetListOfFiles();
@@ -12,25 +17,19 @@ void track_multiplicities() {
 
 		if(!file->IsDirectory() && fileName.Contains("Vertex.csv")) {
 			ROOT::RDF::FromCSV("./data/" + fileName)
-				.Define("vertex", "TVector3(posX, posY, posZ)")
-				.Foreach([&hist, &fileName](TVector3 vertex) {
+				.Foreach([&hist, &fileName]() {
 						Long64_t mult = 0;
 						
-						ROOT::RDF::FromCSV("./data/" + fileName.ReplaceAll("Vertex", "Tracks"))
-							.Define("start", "TVector3(posX, posY, posZ)")
-							.Foreach([&mult, vertex](TVector3 start) {
-									if(vertex == start) {
-										mult++;
-									}
-							}, {"start"});
+						ROOT::RDF::FromCSV("./data/" + fileName.ReplaceAll("Vertex", "Tracks")).Foreach([&mult]() { mult++; }, {});
 
 						hist->Fill(mult);
-				}, {"vertex"});
+				}, {});
 		}
 	}
 
 	delete files;
 
 	TCanvas* canvas = new TCanvas("canvas", "Track multiplicities", 800, 800);
-	hist->Draw();
+	hist->Draw("E0");
+	canvas->SaveAs("track_multiplicities.png");
 }
