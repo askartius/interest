@@ -1,0 +1,72 @@
+body {
+  background-color: #f5f5f5;
+}
+
+.viewer {
+  display: flex;
+  width: 100%;
+  margin: 0.25em;
+}
+
+.sidebar {
+  display: table-cell;
+}
+
+.sidebar {
+  width: 105px;
+}
+
+.sidebar div {
+  text-align: center;
+}
+
+.titlebar {
+  text-align: center;
+  color: white;
+  background-color: black;
+  font-size: 0.85em;
+}
+
+#div-col-display-2D .btn,
+.toolbar .btn,
+#div-controls-2D .btn {
+  padding: 0.25em;
+}
+
+#div-controls-2D table {
+  width: 100%;
+}
+
+.btn.active, .btn.active:focus {
+  background-color: yellow;
+}
+
+.canvas-bordered-black {
+  border: 1px solid black;
+}
+
+.canvas-bordered-white {
+  border: 1px solid white;
+}
+
+.canvas-title {
+  position: absolute;
+  border: 1px solid black;
+  padding: 0px 10px 0px 10px;
+  font: bold 12px arial, serif;
+  background-color: white;
+}
+
+.row.ed-display {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.row.ed-display div {
+  padding: 0 1em;
+}
+
+.toolbar {
+  font-size: .9em;
+  font-weight: bold;
+}
