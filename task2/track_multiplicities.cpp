@@ -1,8 +1,8 @@
 void track_multiplicities() {
-	TH1I* hist = new TH1I("hist", "Track multiplicities;Track multiplicity;Vertices", 18, 0.5, 18.5);
+	TH1I* hist = new TH1I("hist", "Track multiplicities;Track multiplicity;Vertices", 12, -0.5, 11.5);
 	hist->GetXaxis()->CenterTitle(1);
 	hist->GetXaxis()->SetTitleOffset(1.2);
-	hist->GetXaxis()->SetNdivisions(18);
+	hist->GetXaxis()->SetNdivisions(12);
 	hist->GetYaxis()->CenterTitle(1);
 	hist->SetMarkerStyle(kFullCircle);
 	
@@ -20,7 +20,7 @@ void track_multiplicities() {
 				.Foreach([&hist, &fileName]() {
 						Long64_t mult = 0;
 						
-						ROOT::RDF::FromCSV("./data/" + fileName.ReplaceAll("Vertex", "Tracks")).Foreach([&mult]() { mult++; }, {});
+						ROOT::RDF::FromCSV("./data/" + fileName.ReplaceAll("Vertex", "Tracks")).Filter("trType == 2").Foreach([&mult]() { mult++; }, {});
 
 						hist->Fill(mult);
 				}, {});

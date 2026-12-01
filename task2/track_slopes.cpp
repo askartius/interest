@@ -1,5 +1,5 @@
 void track_slopes() {
-	TH2D* hist = new TH2D("hist", "Track Slopes;slopeXZ;slopeYZ", 45, 0, 0.9, 45, 0, 0.9);
+	TH2D* hist = new TH2D("hist", "Track Slopes;slopeXZ;slopeYZ", 50, 0, 0.6, 50, 0, 0.8);
 	hist->GetXaxis()->CenterTitle(1);
 	hist->GetXaxis()->SetTitleOffset(1.2);
 	hist->GetYaxis()->CenterTitle(1);
@@ -16,7 +16,7 @@ void track_slopes() {
 		fileName = file->GetName();
 
 		if(!file->IsDirectory() && fileName.Contains("Tracks.csv")) {
-			ROOT::RDF::FromCSV("./data/" + fileName).Foreach([&hist](double slopeXZ, double slopeYZ) { hist->Fill(slopeXZ, slopeYZ); }, {"slopeXZ", "slopeYZ"});
+			ROOT::RDF::FromCSV("./data/" + fileName).Filter("trType == 1").Foreach([&hist](double slopeXZ, double slopeYZ) { hist->Fill(slopeXZ, slopeYZ); }, {"slopeXZ", "slopeYZ"});
 		}
 	}
 
