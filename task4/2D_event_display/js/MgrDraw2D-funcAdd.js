@@ -727,7 +727,7 @@ dm2D.drawTTHits = function(ip) {
 	})
 	.attr('width', function(d) {
 
-	  return 0.005 * d.ampl() * DetCfg.brickDims(2) / dm2D.coefPixToCM() + dm2D.hitTTdims(2) ;
+	  return 0.005 * d.ampl() * DetCfg.brickDims(2) / dm2D.coefPixToCM() + dm2D.hitTTdims(2);
 
 	})
 	.attr('height', function(d) {
